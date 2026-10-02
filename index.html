@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+
+      background:
+        radial-gradient(circle at top left, #7c3aed55, transparent 35%),
+        radial-gradient(circle at bottom right, #06b6d455, transparent 35%),
+        #09090f;
+    }
+
+    .calculator {
+      width: 360px;
+      padding: 22px;
+      border-radius: 28px;
+
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #a855f7;
+      box-shadow: 0 0 15px #a855f7;
+    }
+
+    .display {
+      min-height: 110px;
+      padding: 20px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: flex-end;
+
+      margin-bottom: 18px;
+
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.25);
+
+      overflow: hidden;
+    }
+
+    #history {
+      min-height: 20px;
+      color: #8b8b9b;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    #display {
+      width: 100%;
+      color: white;
+      font-size: 38px;
+      font-weight: 600;
+      text-align: right;
+
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+    }
+
+    button {
+      height: 62px;
+
+      border: none;
+      border-radius: 17px;
+
+      color: white;
+      background: rgba(255, 255, 255, 0.09);
+
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    .function {
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.14);
+    }
+
+    .function:hover {
+      background: rgba(139, 92, 246, 0.25);
+    }
+
+    .operator {
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+    }
+
+    .operator:hover {
+      background: linear-gradient(135deg, #8b5cf6, #818cf8);
+    }
+
+    .equals {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);
+    }
+
+    .equals:hover {
+      background: linear-gradient(135deg, #22d3ee, #60a5fa);
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 400px) {
+      .calculator {
+        width: calc(100% - 25px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="calculator">
+
+    <div class="header">
+      <span>CALCULATOR</span>
+      <div class="dot"></div>
+    </div>
+
+    <div class="display">
+      <div id="history"></div>
+      <div id="display">0</div>
+    </div>
+
+    <div class="buttons">
+
+      <button class="function" onclick="clearDisplay()">AC</button>
+      <button class="function" onclick="deleteLast()">⌫</button>
+      <button class="function" onclick="percentage()">%</button>
+      <button class="operator" onclick="addToDisplay('/')">÷</button>
+
+      <button onclick="addToDisplay('7')">7</button>
+      <button onclick="addToDisplay('8')">8</button>
+      <button onclick="addToDisplay('9')">9</button>
+      <button class="operator" onclick="addToDisplay('*')">×</button>
+
+      <button onclick="addToDisplay('4')">4</button>
+      <button onclick="addToDisplay('5')">5</button>
+      <button onclick="addToDisplay('6')">6</button>
+      <button class="operator" onclick="addToDisplay('-')">−</button>
+
+      <button onclick="addToDisplay('1')">1</button>
+      <button onclick="addToDisplay('2')">2</button>
+      <button onclick="addToDisplay('3')">3</button>
+      <button class="operator" onclick="addToDisplay('+')">+</button>
+
+      <button class="zero" onclick="addToDisplay('0')">0</button>
+      <button onclick="addToDisplay('.')">.</button>
+      <button class="equals" onclick="calculate()">=</button>
+
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const history = document.getElementById("history");
+
+    let expression = "";
+
+    function updateDisplay() {
+      display.textContent = expression || "0";
+    }
+
+    function addToDisplay(value) {
+      expression += value;
+      updateDisplay();
+    }
+
+    function clearDisplay() {
+      expression = "";
+      history.textContent = "";
+      updateDisplay();
+    }
+
+    function deleteLast() {
+      expression = expression.slice(0, -1);
+      updateDisplay();
+    }
+
+    function percentage() {
+      if (!expression) return;
+
+      try {
+        expression = String(eval(expression) / 100);
+        updateDisplay();
+      } catch {
+        display.textContent = "Error";
+        expression = "";
+      }
+    }
+
+    function calculate() {
+      if (!expression) return;
+
+      try {
+        const result = eval(expression);
+
+        history.textContent = expression
+          .replace(/\*/g, "×")
+          .replace(/\//g, "÷");
+
+        expression = String(result);
+        updateDisplay();
+
+      } catch {
+        display.textContent = "Error";
+        expression = "";
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      const key = event.key;
+
+      if (
+        (key >= "0" && key <= "9") ||
+        key === "+" ||
+        key === "-" ||
+        key === "*" ||
+        key === "/" ||
+        key === "."
+      ) {
+        addToDisplay(key);
+      }
+
+      if (key === "Enter" || key === "=") {
+        calculate();
+      }
+
+      if (key === "Backspace") {
+        deleteLast();
+      }
+
+      if (key === "Escape") {
+        clearDisplay();
+      }
+
+      if (key === "%") {
+        percentage();
+      }
+    });
+  </script>
+
+</body>
+</html>
