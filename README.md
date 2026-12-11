@@ -1,25 +1,29 @@
 # Calculator
 
-A browser-based calculator with a modern interface, built using HTML, CSS, and JavaScript.
+An interactive browser-based calculator built with **HTML, CSS, and JavaScript**.
 
 ## Features
-- Perform basic arithmetic operations: addition, subtraction, multiplication, and division.
-- Calculate percentages.
+- Addition, subtraction, multiplication, and division.
+- Percentage calculations.
 - Clear the current expression.
 - Delete the last entered character.
 - Display the previous expression alongside the result.
 - Responsive layout for smaller screens.
 
-## Built With
-- HTML
-- CSS
+## Technologies
+- HTML5
+- CSS3
 - JavaScript
 
 ## Run Locally
 1. Clone this repository.
 2. Open `index.html` in your browser.
 
+No build tools or package installation are required.
+
 ## Project Structure
-- `index.html` — calculator interface, styling, and current JavaScript logic.
-- `style.css` — additional stylesheet file.
-- `script.js` — reserved for separated JavaScript functionality.
+- `index.html` — calculator interface and application markup.
+- `style.css` — additional stylesheet.
+- `script.js` — calculator interaction logic.
+
+[Back to my portfolio](https://github.com/albandri-1/my-profile)
